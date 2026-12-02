@@ -1,85 +1,39 @@
 <!DOCTYPE html>
-<!--Aquest és un comentari htlm destinat per humans. HTLM significa Llenguantge de Marques de HiperText. HiperText significa que va
-més enlla del text, imatges, videos, enllaços, gifts, stikerts, audios...etc-->
-
-<html lang="ca"> 
-<!--La llengua utilitzada dins del codi éa el català, si fós "Espanyol" seria "es", Angles "en", Alamany "de", Frances "fr" -->
-  
+<html lang="ca">
 <head>
-<!--Tots els HTLM es divideixen en dos parts, "head" i "body". El "head" conté informació per la màquina y el "body" conté informaciö
-  per la persona-->
-  
   <meta charset="UTF-8">
-<!--Meta vol dir metainformació, és a dir, informació sobre l'informació. Charset vol dir conjunt ( set ) de caràcters
-  ( charset ) i (UTF-8 és un format què permet que surtin lletres com la "ç", la "ñ" o els "accents" i un milió de caràcters i 
-  emoticones diferents. UTF significa Unicode Transormation Format de 8bits)-->
-  
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!--És un metainformació que diu que tot el que veurem en aquesta pàgina s'adaptarà automaticament al tamany del dispositiu perquè
-  width és l'amplada i divice-width és l'amplada del dispositiu. Vol dir que es veura bé un mòbil, tablet, Pc, cinema ...etc. Aixo es diu
-  disseny adaptable o "responsive de design"-->
-  
-  <title> Comparem IA i Google Acadèmic</title>
-<!--Title és el titul de la pestanya del navegador -->
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-<!--La linia anterior fa que sigui possible crear un menu desplegable amb bootstrap i que de les linies 33 fins la 84 -->
-  
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-<!--Les pàgines web que començen amb "CDN" Content Delivery Network són molt importants en informàtica 
-  i en codi perquè fan possible incloure en el nostre codi una biblioteca. En aquest cas la biblioteca és
-  del tipus CSS "Cascade style Sheet"= Fulls D'estils en Cascada. Ho sabem perquè acaba en .CSS.
-  CSS és un llenguatge de programació diferent a HTML. Amb CSS podem canviar l'estil de la web per
-  exemple tipus de lletra, marges, la mida de la lletra, els colors, estil...etc. En canvi, amb HTML
-  programem només l'esquelet o l'estrucura bàsica que uneix tot. Per últim existeix el Javascript
-  que permet el comportament interactiu i els canvis. La suma de HTML + Javascript + CSS permet fer
-  qualsevol web. Els videojocs tindran molt Javascript. Per exemple, si nosaltres fosim una pàgina web 
-  seriem l'esquelet seria = HTML, després CSS seria la nostra roba inclós la nostra carn i el Javascript 
-  ens permetria respirar, moure, estudiar...etc. En una casa seria HTML = les bigues i les parets,
-  l'estil seria les pintures de les parets, i el Javascript seria l'alarma, el timbre, els llums o el rec
-  automàtic-->
-  
-  <style>
-/*L'etiqueta de dalt significa que canviem de llenguatge i ara escrivim en CSS. Ara els comentaris 
-    es posen amb un asterics i una barra inclinada, a diferència dels comentaris del HTML que és 
-    posava menor que signe d'admiració<!-- -->. Si porta asterisc barra es un comentari multilineal i si 
-    porta només dos barres a l'inici es un comentari d'una linea per Javascript.*/
-    /*L'estructura del CSS no té menor que ni major que. Sempre té l'estructura 
-    etiqueta {
-    propietat1: valor1;
-    propietat2: valor2
-    }
-    
-    Exemples: 
-    En el codi HTML jo he escrit un titol: <h1> Estudiem el plàtan</h1>
-    H1 és una etiqueta de HTML que permet fer titols fer més grans, h2 faria titols més petits fins h6 molt petit.
-    En el codi CSS el que fem es modificar el HTML, si vull modificar el titol h1 he d'escriure:
-    h1{
-    color:pink;
-    font-size:33px;
-    font-family:sans-serif;
-    }
-    Amb això hem aconseguit canviar l'estil del titol, concretament el color ara es rosa, abans era negre,
-    la mida és 33 pixels i el tipus de lletra és sans-serif*/
-   /*Només hi han tres tipus de famílies de lletra: serif, sans-serif i monospace, els tres tipus de lletres utilitzen de forma 
-    diferent i característiques diferents. La paraula Serif es tradueix a vegades com a "Serifa" però, el nom correcte és gràcia i 
-    serien els adornaments que tenen lletres*/ 
+  <title>Comparem IA i Google Acadèmic</title>
 
-    /* 1. Submenús en mode fosc */
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .dropdown-menu {
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
     body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c !important;
-      border-color: #444;
+      background-color: #2c2c2c;
+      border: 1px solid #444;
     }
+
     body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa !important;
+      color: #f8f9fa;
     }
+
     body[data-bs-theme="dark"] .dropdown-item:hover,
     body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c !important;
-      color: #ffffff !important;
+      background-color: #3c3c3c;
+      color: #ffffff;
     }
 
-    /* 2. Botó mode fosc/clar només icona */
     #themeToggle {
       border: none;
       background: transparent;
@@ -87,29 +41,62 @@ més enlla del text, imatges, videos, enllaços, gifts, stikerts, audios...etc--
       color: inherit;
     }
 
-    /* 3. Hamburguesa blanca en mode fosc */
     .navbar-toggler {
       border: none;
+      box-shadow: none !important;
     }
+
     .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
+
     body[data-bs-theme="dark"] .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
-    /* 4. Logo circular i adaptatiu */
     .logo {
       width: 40px;
       height: 40px;
       object-fit: cover;
     }
+
+    .hero {
+      padding: 3rem 2rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #e8f1ff, #f7f9fc);
+    }
+
+    body[data-bs-theme="dark"] .hero {
+      background: linear-gradient(135deg, #1f2d40, #252525);
+    }
+
+    .content-card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: #0d6efd;
+    }
+
     @media (max-width: 576px) {
       .logo {
         width: 30px;
         height: 30px;
       }
+
+      .hero {
+        padding: 2rem 1.25rem;
+      }
     }
+
     @media (min-width: 992px) {
       .logo {
         width: 50px;
@@ -118,78 +105,224 @@ més enlla del text, imatges, videos, enllaços, gifts, stikerts, audios...etc--
     }
   </style>
 </head>
+
 <body data-bs-theme="light">
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
+  <!-- Barra de navegació -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-body shadow sticky-top">
     <div class="container-fluid">
-      <!-- 5. Logo i text -->
       <a class="navbar-brand d-flex align-items-center" href="#">
-        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
+        <img src="logo.png" alt="Logo de la pàgina" class="logo rounded-circle me-2">
         <span class="fw-bold">Web de Jeffrey</span>
       </a>
 
-      <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#navbarNav" aria-controls="navbarNav"
+              aria-expanded="false" aria-label="Obrir el menú">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <!-- Menú -->
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <!-- Projecte 1 -->
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i> Primer Trimestre
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown"
+               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project me-1"></i>
+              Primer trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li><a class="dropdown-item" href="https://jasarepompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-database me-1"></i> Projecte 1.2</a></li>
+              <li>
+                <a class="dropdown-item" href="https://jasarepompeu.github.io/ia">
+                  <i class="fa-solid fa-code me-1"></i>
+                  Comparem fonts d'informació
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-database me-1"></i>
+                  Projecte 1.2
+                </a>
+              </li>
             </ul>
           </li>
-          <!-- Projecte 2 -->
+
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown"
+               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-folder-open me-1"></i>
+              Segon trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i> Projecte 2.2</a></li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-chart-line me-1"></i>
+                  Projecte 2.1
+                </a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="#">
+                  <i class="fa-solid fa-cogs me-1"></i>
+                  Projecte 2.2
+                </a>
+              </li>
             </ul>
           </li>
         </ul>
-        <!-- Botó mode clar/fosc -->
-        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
+
+        <button id="themeToggle" class="ms-2" aria-label="Canviar el tema">
+          <i class="fa-solid fa-moon"></i>
+        </button>
       </div>
     </div>
   </nav>
 
-  <!-- Contingut -->
   <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4">Comparació de la IA i Google Acadèmic </h1>
-    <p class="lead"> La IA que utilitzarem és un LLM o model de llenguatge gegant com ChatGPT, Gemini,
-      Claude, Copilot, Grok i Perplexity<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" >Institut Pompeu Fabra</a> de 
-      la matèria de Digitalització</p>
-    
-    <p class="lead"> L'objectiu es tenir un <b>espirit crític i científic</b> en la recerca d'informació de'<a href="https://scholar.google.com/?h1=ca/" > Google Acadèmic</a>
-      amb un model de llenguatge gegant <i> LLM (Large Language Model)/</i> que noi és intel·ligència artificial estreta: Jo estudiaé la poma,
-      concretament si hi ha diferències estadísticament significatives entre les pomes ecològiques i convencionals. Es a dir, si té més nutrients beneficiosos
-      com: vitamines, minerals, polifenoides, caratenoides...ets, una poma ecològica o convencional.</p>
+    <header class="hero mb-4">
+      <h1 class="display-5 fw-bold mb-3">
+        <i class="fa-solid fa-seedling text-success me-2"></i>
+        Comparació de la IA i Google Acadèmic
+      </h1>
+      <p class="lead mb-0">
+        Un estudi crític i científic sobre les diferències nutricionals entre
+        pomes ecològiques i convencionals.
+      </p>
+    </header>
 
-       <p class="lead"> He buscat en Google Acadèmic "poma ecològica vs convencional vitamin" i he trobat diversos articles científics que citaré en format
-         APA/ amb taules i gràfics amb experiments reals</p>
+    <section class="card content-card mb-4">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title mb-3">
+          <i class="fa-solid fa-bullseye"></i>
+          Objectiu del projecte
+        </h2>
 
-    <p class="lead"> El primer article què compararé amb una IA té la següent referència APA7. APA7 vol dir Associació Americana de Psicòlegs sèptima edició.
-      És molt important perquè és un sistema per citar articles científics què comença amb els cognoms dels autors i amb l'inicial del nom seguit de l'any
-      de publicació entre parèntesi i a continuació el títol de l'article i el nom de la revista.
-      I per finalitzar el volum de la revista i le pàgina inicial i final.</p>
+        <p>
+          L'objectiu és desenvolupar un <strong>esperit crític i científic</strong>
+          davant la recerca d'informació utilitzant dues fonts diferents:
+        </p>
 
-    
-       <p class="lead"> 
-      
+        <ul class="list-group list-group-flush mb-3">
+          <li class="list-group-item">
+            <i class="fa-solid fa-graduation-cap text-primary me-2"></i>
+            <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a>,
+            una eina dedicada a la recerca d'articles científics.
+          </li>
+          <li class="list-group-item">
+            <i class="fa-solid fa-robot text-success me-2"></i>
+            Models de llenguatge grans, també anomenats
+            <strong>LLM (Large Language Model)</strong>, com ara ChatGPT,
+            Gemini, Claude, Copilot, Grok i Perplexity.
+          </li>
+        </ul>
+
+        <p class="mb-0">
+          Aquest projecte forma part de la matèria de Digitalització de
+          l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" target="_blank" rel="noopener noreferrer">
+            Institut Pompeu Fabra
+          </a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="card content-card mb-4">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title mb-3">
+          <i class="fa-solid fa-apple-whole"></i>
+          Pregunta d'investigació
+        </h2>
+
+        <p>
+          Estudiaré la poma i intentaré descobrir si existeixen diferències
+          estadísticament significatives entre les pomes ecològiques i les
+          convencionals.
+        </p>
+
+        <p>
+          Concretament, compararé la quantitat de nutrients beneficiosos,
+          com ara:
+        </p>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge text-bg-primary fs-6">Vitamines</span>
+          <span class="badge text-bg-success fs-6">Minerals</span>
+          <span class="badge text-bg-warning fs-6">Polifenols</span>
+          <span class="badge text-bg-danger fs-6">Carotenoides</span>
+        </div>
+
+        <p class="mb-0">
+          La pregunta principal és:
+          <strong>quina mena de poma conté una major quantitat d'aquests nutrients?</strong>
+        </p>
+      </div>
+    </section>
+
+    <section class="card content-card mb-4">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title mb-3">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Recerca de fonts científiques
+        </h2>
+
+        <p>
+          He cercat a Google Acadèmic amb aquesta frase:
+          <span class="badge text-bg-secondary">
+            «poma ecològica vs convencional vitamines»
+          </span>
+        </p>
+
+        <p>
+          Aquesta cerca ha permès trobar diversos articles científics que
+          inclouen experiments reals. Els citaré amb el format APA i els
+          compararé amb les respostes generades per una IA.
+        </p>
+
+        <div class="alert alert-info mb-0" role="alert">
+          <i class="fa-solid fa-circle-info me-2"></i>
+          La cerca es basarà en evidència científica i no només en opinions.
+        </div>
+      </div>
+    </section>
+
+    <section class="card content-card mb-4">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title mb-3">
+          <i class="fa-solid fa-quote-left"></i>
+          Com citar amb el format APA7
+        </h2>
+
+        <p>
+          <strong>APA7</strong> és el sistema de citació de la
+          <strong>setena edició de l'Associació Americana de Psicòlegs</strong>.
+        </p>
+
+        <p>Una referència APA conté els elements següents:</p>
+
+        <ol class="mb-0">
+          <li>Cognoms dels autors i inicial del nom.</li>
+          <li>Any de publicació entre parèntesis.</li>
+          <li>Títol de l'article.</li>
+          <li>Nom de la revista científica.</li>
+          <li>Volum i pàgines de la publicació.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card content-card">
+      <div class="card-body p-4">
+        <h2 class="h4 section-title mb-3">
+          <i class="fa-solid fa-table-list"></i>
+          Comparació dels resultats
+        </h2>
+
+        <p class="mb-0">
+          En aquesta secció es podrà afegir una taula amb els resultats,
+          les imatges dels gràfics i les conclusions obtenides dels articles
+          científics i de les respostes de la IA.
+        </p>
+      </div>
+    </section>
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Mode clar/fosc amb canvi d'icona
     const themeToggle = document.getElementById('themeToggle');
     const themeIcon = themeToggle.querySelector('i');
 
