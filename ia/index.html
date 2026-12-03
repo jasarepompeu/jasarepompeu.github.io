@@ -24,10 +24,7 @@
       border: 1px solid #444;
     }
 
-    body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa;
-    }
-
+    body[data-bs-theme="dark"] .dropdown-item { color: #f8f9fa; }
     body[data-bs-theme="dark"] .dropdown-item:hover,
     body[data-bs-theme="dark"] .dropdown-item:focus {
       background-color: #3c3c3c;
@@ -41,26 +38,19 @@
       color: inherit;
     }
 
-    .navbar-toggler {
-      border: none;
-      box-shadow: none !important;
-    }
-
+    .navbar-toggler { border: none; box-shadow: none !important; }
     .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
-
     body[data-bs-theme="dark"] .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
 
-    .logo {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
-    }
+    .logo { width: 40px; height: 40px; object-fit: cover; }
 
     .hero {
+      position: relative;
+      overflow: hidden;
       padding: 3rem 2rem;
       border-radius: 20px;
       background: linear-gradient(135deg, #e8f1ff, #f7f9fc);
@@ -69,6 +59,19 @@
     body[data-bs-theme="dark"] .hero {
       background: linear-gradient(135deg, #1f2d40, #252525);
     }
+
+    .hero-decoration {
+      position: absolute;
+      right: 2.5rem;
+      bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: .7rem;
+      color: #82a5d8;
+      opacity: .55;
+    }
+
+    .hero-decoration i { font-size: 1.5rem; }
 
     .content-card {
       border: none;
@@ -82,32 +85,86 @@
       gap: 10px;
     }
 
-    .section-title i {
-      color: #0d6efd;
+    .section-title i { color: #0d6efd; }
+
+    .title-arrow {
+      margin-left: auto;
+      color: #adb5bd;
+      font-size: .9rem;
     }
 
-    @media (max-width: 576px) {
-      .logo {
-        width: 30px;
-        height: 30px;
-      }
+    .source-arrow {
+      color: #6c757d;
+      text-align: center;
+      font-size: 1.25rem;
+    }
 
-      .hero {
-        padding: 2rem 1.25rem;
-      }
+    .nutrients-flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .nutrients-flow .flow-arrow { color: #6c757d; }
+
+    .research-flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin: .8rem 0;
+    }
+
+    .research-flow i { color: #6c757d; }
+
+    .apa-step {
+      display: inline-grid;
+      width: 1.8rem;
+      height: 1.8rem;
+      margin-right: .4rem;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(13, 110, 253, .12);
+      color: #0d6efd;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .comparison-flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1rem;
+      color: #6c757d;
+    }
+
+    .comparison-flow i:first-child,
+    .comparison-flow i:last-child { color: #198754; }
+
+    body[data-bs-theme="dark"] .hero-decoration,
+    body[data-bs-theme="dark"] .source-arrow,
+    body[data-bs-theme="dark"] .nutrients-flow .flow-arrow,
+    body[data-bs-theme="dark"] .research-flow i,
+    body[data-bs-theme="dark"] .comparison-flow,
+    body[data-bs-theme="dark"] .title-arrow { color: #b6c2d2; }
+
+    @media (max-width: 576px) {
+      .logo { width: 30px; height: 30px; }
+      .hero { padding: 2rem 1.25rem; }
+      .hero-decoration { right: 1rem; bottom: .5rem; }
+      .hero-decoration i:nth-child(2),
+      .hero-decoration i:nth-child(3) { display: none; }
     }
 
     @media (min-width: 992px) {
-      .logo {
-        width: 50px;
-        height: 50px;
-      }
+      .logo { width: 50px; height: 50px; }
     }
   </style>
 </head>
 
 <body data-bs-theme="light">
-  <!-- Barra de navegació -->
   <nav class="navbar navbar-expand-lg navbar-light bg-body shadow sticky-top">
     <div class="container-fluid">
       <a class="navbar-brand d-flex align-items-center" href="#">
@@ -115,62 +172,32 @@
         <span class="fw-bold">Web de Jeffrey</span>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-              data-bs-target="#navbarNav" aria-controls="navbarNav"
-              aria-expanded="false" aria-label="Obrir el menú">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Obrir el menú">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown"
-               role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i>
-              Primer trimestre
+            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-diagram-project me-1"></i> Primer trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li>
-                <a class="dropdown-item" href="https://jasarepompeu.github.io/ia">
-                  <i class="fa-solid fa-code me-1"></i>
-                  Comparem fonts d'informació
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-database me-1"></i>
-                  Projecte 1.2
-                </a>
-              </li>
+              <li><a class="dropdown-item" href="https://jasarepompeu.github.io/ia"><i class="fa-solid fa-code me-1"></i>Comparem fonts d'informació</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-database me-1"></i>Projecte 1.2</a></li>
             </ul>
           </li>
-
           <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown"
-               role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i>
-              Segon trimestre
+            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
             </a>
             <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-              <li>
-                <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-chart-line me-1"></i>
-                  Projecte 2.1
-                </a>
-              </li>
-              <li>
-                <a class="dropdown-item" href="#">
-                  <i class="fa-solid fa-cogs me-1"></i>
-                  Projecte 2.2
-                </a>
-              </li>
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i>Projecte 2.1</a></li>
+              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i>Projecte 2.2</a></li>
             </ul>
           </li>
         </ul>
-
-        <button id="themeToggle" class="ms-2" aria-label="Canviar el tema">
-          <i class="fa-solid fa-moon"></i>
-        </button>
+        <button id="themeToggle" class="ms-2" aria-label="Canviar el tema"><i class="fa-solid fa-moon"></i></button>
       </div>
     </div>
   </nav>
@@ -185,6 +212,12 @@
         Un estudi crític i científic sobre les diferències nutricionals entre
         pomes ecològiques i convencionals.
       </p>
+      <div class="hero-decoration" aria-hidden="true">
+        <i class="fa-solid fa-apple-whole"></i>
+        <i class="fa-solid fa-right-long"></i>
+        <i class="fa-solid fa-flask-vial"></i>
+        <i class="fa-solid fa-magnifying-glass-chart"></i>
+      </div>
     </header>
 
     <section class="card content-card mb-4">
@@ -192,6 +225,7 @@
         <h2 class="h4 section-title mb-3">
           <i class="fa-solid fa-bullseye"></i>
           Objectiu del projecte
+          <i class="fa-solid fa-arrow-turn-down title-arrow" aria-hidden="true"></i>
         </h2>
 
         <p>
@@ -205,6 +239,7 @@
             <a href="https://scholar.google.com/?hl=ca">Google Acadèmic</a>,
             una eina dedicada a la recerca d'articles científics.
           </li>
+          <li class="source-arrow"><i class="fa-solid fa-angles-down"></i></li>
           <li class="list-group-item">
             <i class="fa-solid fa-robot text-success me-2"></i>
             Models de llenguatge grans, també anomenats
@@ -214,6 +249,7 @@
         </ul>
 
         <p class="mb-0">
+          <i class="fa-solid fa-school text-primary me-2"></i>
           Aquest projecte forma part de la matèria de Digitalització de
           l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" target="_blank" rel="noopener noreferrer">
             Institut Pompeu Fabra
@@ -227,6 +263,7 @@
         <h2 class="h4 section-title mb-3">
           <i class="fa-solid fa-apple-whole"></i>
           Pregunta d'investigació
+          <i class="fa-solid fa-question title-arrow" aria-hidden="true"></i>
         </h2>
 
         <p>
@@ -235,19 +272,20 @@
           convencionals.
         </p>
 
-        <p>
-          Concretament, compararé la quantitat de nutrients beneficiosos,
-          com ara:
-        </p>
+        <p><i class="fa-solid fa-list-check text-primary me-2"></i>Concretament, compararé la quantitat de nutrients beneficiosos, com ara:</p>
 
-        <div class="d-flex flex-wrap gap-2 mb-3">
-          <span class="badge text-bg-primary fs-6">Vitamines</span>
-          <span class="badge text-bg-success fs-6">Minerals</span>
-          <span class="badge text-bg-warning fs-6">Polifenols</span>
-          <span class="badge text-bg-danger fs-6">Carotenoides</span>
+        <div class="nutrients-flow mb-3">
+          <span class="badge text-bg-primary fs-6"><i class="fa-solid fa-pills me-1"></i>Vitamines</span>
+          <i class="fa-solid fa-right-long flow-arrow" aria-hidden="true"></i>
+          <span class="badge text-bg-success fs-6"><i class="fa-solid fa-gem me-1"></i>Minerals</span>
+          <i class="fa-solid fa-right-long flow-arrow" aria-hidden="true"></i>
+          <span class="badge text-bg-warning fs-6"><i class="fa-solid fa-leaf me-1"></i>Polifenols</span>
+          <i class="fa-solid fa-right-long flow-arrow" aria-hidden="true"></i>
+          <span class="badge text-bg-danger fs-6"><i class="fa-solid fa-droplet me-1"></i>Carotenoides</span>
         </div>
 
         <p class="mb-0">
+          <i class="fa-solid fa-circle-question text-primary me-2"></i>
           La pregunta principal és:
           <strong>quina mena de poma conté una major quantitat d'aquests nutrients?</strong>
         </p>
@@ -259,14 +297,18 @@
         <h2 class="h4 section-title mb-3">
           <i class="fa-solid fa-magnifying-glass"></i>
           Recerca de fonts científiques
+          <i class="fa-solid fa-book-open title-arrow" aria-hidden="true"></i>
         </h2>
 
-        <p>
-          He cercat a Google Acadèmic amb aquesta frase:
-          <span class="badge text-bg-secondary">
-            «poma ecològica vs convencional vitamines»
-          </span>
-        </p>
+        <p><i class="fa-solid fa-magnifying-glass-location text-primary me-2"></i>He cercat a Google Acadèmic amb aquesta frase:</p>
+
+        <div class="research-flow">
+          <span class="badge text-bg-secondary"><i class="fa-solid fa-font me-1"></i>«poma ecològica vs convencional vitamines»</span>
+          <i class="fa-solid fa-right-long" aria-hidden="true"></i>
+          <i class="fa-solid fa-file-lines fs-5" aria-hidden="true"></i>
+          <i class="fa-solid fa-right-long" aria-hidden="true"></i>
+          <i class="fa-solid fa-flask fs-5 text-success" aria-hidden="true"></i>
+        </div>
 
         <p>
           Aquesta cerca ha permès trobar diversos articles científics que
@@ -286,6 +328,7 @@
         <h2 class="h4 section-title mb-3">
           <i class="fa-solid fa-quote-left"></i>
           Com citar amb el format APA7
+          <i class="fa-solid fa-pen-nib title-arrow" aria-hidden="true"></i>
         </h2>
 
         <p>
@@ -293,14 +336,14 @@
           <strong>setena edició de l'Associació Americana de Psicòlegs</strong>.
         </p>
 
-        <p>Una referència APA conté els elements següents:</p>
+        <p><i class="fa-solid fa-clipboard-list text-primary me-2"></i>Una referència APA conté els elements següents:</p>
 
         <ol class="mb-0">
-          <li>Cognoms dels autors i inicial del nom.</li>
-          <li>Any de publicació entre parèntesis.</li>
-          <li>Títol de l'article.</li>
-          <li>Nom de la revista científica.</li>
-          <li>Volum i pàgines de la publicació.</li>
+          <li><span class="apa-step">1</span>Cognoms dels autors i inicial del nom.</li>
+          <li><span class="apa-step">2</span>Any de publicació entre parèntesis.</li>
+          <li><span class="apa-step">3</span>Títol de l'article.</li>
+          <li><span class="apa-step">4</span>Nom de la revista científica.</li>
+          <li><span class="apa-step">5</span>Volum i pàgines de la publicació.</li>
         </ol>
       </div>
     </section>
@@ -310,13 +353,24 @@
         <h2 class="h4 section-title mb-3">
           <i class="fa-solid fa-table-list"></i>
           Comparació dels resultats
+          <i class="fa-solid fa-chart-simple title-arrow" aria-hidden="true"></i>
         </h2>
 
         <p class="mb-0">
           En aquesta secció es podrà afegir una taula amb els resultats,
-          les imatges dels gràfics i les conclusions obtenides dels articles
+          les imatges dels gràfics i les conclusions obtingudes dels articles
           científics i de les respostes de la IA.
         </p>
+
+        <div class="comparison-flow" aria-hidden="true">
+          <i class="fa-solid fa-apple-whole"></i>
+          <i class="fa-solid fa-arrow-right-long"></i>
+          <i class="fa-solid fa-table-cells-large"></i>
+          <i class="fa-solid fa-arrow-right-long"></i>
+          <i class="fa-solid fa-chart-line"></i>
+          <i class="fa-solid fa-arrow-right-long"></i>
+          <i class="fa-solid fa-lightbulb"></i>
+        </div>
       </div>
     </section>
   </main>
