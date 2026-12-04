@@ -9,35 +9,13 @@
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
 
   <style>
-    body {
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    .dropdown-menu {
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c;
-      border: 1px solid #444;
-    }
-
+    body { transition: background-color 0.3s, color 0.3s; }
+    .dropdown-menu { border: none; border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12); }
+    body[data-bs-theme="dark"] .dropdown-menu { background-color: #2c2c2c; border: 1px solid #444; }
     body[data-bs-theme="dark"] .dropdown-item { color: #f8f9fa; }
     body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c;
-      color: #ffffff;
-    }
-
-    #themeToggle {
-      border: none;
-      background: transparent;
-      font-size: 1.3rem;
-      color: inherit;
-    }
-
+    body[data-bs-theme="dark"] .dropdown-item:focus { background-color: #3c3c3c; color: #ffffff; }
+    #themeToggle { border: none; background: transparent; font-size: 1.3rem; color: inherit; }
     .navbar-toggler { border: none; box-shadow: none !important; }
     .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
@@ -45,122 +23,44 @@
     body[data-bs-theme="dark"] .navbar-toggler-icon {
       background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
     }
-
     .logo { width: 40px; height: 40px; object-fit: cover; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 3rem 2rem;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #e8f1ff, #f7f9fc);
-    }
-
-    body[data-bs-theme="dark"] .hero {
-      background: linear-gradient(135deg, #1f2d40, #252525);
-    }
-
-    .hero-decoration {
-      position: absolute;
-      right: 2.5rem;
-      bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: .7rem;
-      color: #82a5d8;
-      opacity: .55;
-    }
-
+    .hero { position: relative; overflow: hidden; padding: 3rem 2rem; border-radius: 20px; background: linear-gradient(135deg, #e8f1ff, #f7f9fc); }
+    body[data-bs-theme="dark"] .hero { background: linear-gradient(135deg, #1f2d40, #252525); }
+    .hero-decoration { position: absolute; right: 2.5rem; bottom: 1.2rem; display: flex; align-items: center; gap: .7rem; color: #82a5d8; opacity: .55; }
     .hero-decoration i { font-size: 1.5rem; }
-
-    .content-card {
-      border: none;
-      border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    }
-
-    .section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .content-card { border: none; border-radius: 16px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); }
+    .section-title { display: flex; align-items: center; gap: 10px; }
     .section-title i { color: #0d6efd; }
-
-    .title-arrow {
-      margin-left: auto;
-      color: #adb5bd;
-      font-size: .9rem;
-    }
-
-    .source-arrow {
-      color: #6c757d;
-      text-align: center;
-      font-size: 1.25rem;
-    }
-
-    .nutrients-flow {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .5rem;
-    }
-
+    .title-arrow { margin-left: auto; color: #adb5bd; font-size: .9rem; }
+    .source-arrow { color: #6c757d; text-align: center; font-size: 1.25rem; }
+    .nutrients-flow { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
     .nutrients-flow .flow-arrow { color: #6c757d; }
-
-    .research-flow {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .6rem;
-      margin: .8rem 0;
-    }
-
+    .research-flow { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: .8rem 0; }
     .research-flow i { color: #6c757d; }
-
-    .apa-step {
-      display: inline-grid;
-      width: 1.8rem;
-      height: 1.8rem;
-      margin-right: .4rem;
-      place-items: center;
-      border-radius: 50%;
-      background: rgba(13, 110, 253, .12);
-      color: #0d6efd;
-      font-size: .75rem;
-      font-weight: 700;
-    }
-
-    .comparison-flow {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: .75rem;
-      margin-top: 1rem;
-      color: #6c757d;
-    }
-
-    .comparison-flow i:first-child,
-    .comparison-flow i:last-child { color: #198754; }
-
+    .apa-step { display: inline-grid; width: 1.8rem; height: 1.8rem; margin-right: .4rem; place-items: center; border-radius: 50%; background: rgba(13, 110, 253, .12); color: #0d6efd; font-size: .75rem; font-weight: 700; }
+    .comparison-flow { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; color: #6c757d; }
+    .comparison-flow i:first-child, .comparison-flow i:last-child { color: #198754; }
+    .results-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; margin: 1.5rem 0 2rem; }
+    .result-figure { margin: 0; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: 12px; background: var(--bs-tertiary-bg); }
+    .result-figure a { display: grid; min-height: 220px; place-items: center; padding: .75rem; }
+    .result-figure img { display: block; width: 100%; max-height: 360px; object-fit: contain; }
+    .result-figure figcaption { padding: .75rem 1rem; border-top: 1px solid var(--bs-border-color); font-weight: 600; text-align: center; }
+    .results-analysis h3 { margin-top: 1.5rem; }
+    .results-analysis h3:first-child { margin-top: 0; }
     body[data-bs-theme="dark"] .hero-decoration,
     body[data-bs-theme="dark"] .source-arrow,
     body[data-bs-theme="dark"] .nutrients-flow .flow-arrow,
     body[data-bs-theme="dark"] .research-flow i,
     body[data-bs-theme="dark"] .comparison-flow,
     body[data-bs-theme="dark"] .title-arrow { color: #b6c2d2; }
-
     @media (max-width: 576px) {
       .logo { width: 30px; height: 30px; }
       .hero { padding: 2rem 1.25rem; }
       .hero-decoration { right: 1rem; bottom: .5rem; }
-      .hero-decoration i:nth-child(2),
-      .hero-decoration i:nth-child(3) { display: none; }
+      .hero-decoration i:nth-child(2), .hero-decoration i:nth-child(3) { display: none; }
+      .result-figure a { min-height: 180px; }
     }
-
-    @media (min-width: 992px) {
-      .logo { width: 50px; height: 50px; }
-    }
+    @media (min-width: 992px) { .logo { width: 50px; height: 50px; } }
   </style>
 </head>
 
@@ -171,11 +71,9 @@
         <img src="logo.png" alt="Logo de la pàgina" class="logo rounded-circle me-2">
         <span class="fw-bold">Web de Jeffrey</span>
       </a>
-
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Obrir el menú">
         <span class="navbar-toggler-icon"></span>
       </button>
-
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item dropdown">
@@ -227,12 +125,10 @@
           Objectiu del projecte
           <i class="fa-solid fa-arrow-turn-down title-arrow" aria-hidden="true"></i>
         </h2>
-
         <p>
           L'objectiu és desenvolupar un <strong>esperit crític i científic</strong>
           davant la recerca d'informació utilitzant dues fonts diferents:
         </p>
-
         <ul class="list-group list-group-flush mb-3">
           <li class="list-group-item">
             <i class="fa-solid fa-graduation-cap text-primary me-2"></i>
@@ -247,13 +143,10 @@
             Gemini, Claude, Copilot, Grok i Perplexity.
           </li>
         </ul>
-
         <p class="mb-0">
           <i class="fa-solid fa-school text-primary me-2"></i>
           Aquest projecte forma part de la matèria de Digitalització de
-          l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" target="_blank" rel="noopener noreferrer">
-            Institut Pompeu Fabra
-          </a>.
+          l'<a href="https://agora.xtec.cat/ies-pompeu-fabra-martorell/" target="_blank" rel="noopener noreferrer">Institut Pompeu Fabra</a>.
         </p>
       </div>
     </section>
@@ -265,15 +158,12 @@
           Pregunta d'investigació
           <i class="fa-solid fa-question title-arrow" aria-hidden="true"></i>
         </h2>
-
         <p>
           Estudiaré la poma i intentaré descobrir si existeixen diferències
           estadísticament significatives entre les pomes ecològiques i les
           convencionals.
         </p>
-
         <p><i class="fa-solid fa-list-check text-primary me-2"></i>Concretament, compararé la quantitat de nutrients beneficiosos, com ara:</p>
-
         <div class="nutrients-flow mb-3">
           <span class="badge text-bg-primary fs-6"><i class="fa-solid fa-pills me-1"></i>Vitamines</span>
           <i class="fa-solid fa-right-long flow-arrow" aria-hidden="true"></i>
@@ -283,7 +173,6 @@
           <i class="fa-solid fa-right-long flow-arrow" aria-hidden="true"></i>
           <span class="badge text-bg-danger fs-6"><i class="fa-solid fa-droplet me-1"></i>Carotenoides</span>
         </div>
-
         <p class="mb-0">
           <i class="fa-solid fa-circle-question text-primary me-2"></i>
           La pregunta principal és:
@@ -299,9 +188,7 @@
           Recerca de fonts científiques
           <i class="fa-solid fa-book-open title-arrow" aria-hidden="true"></i>
         </h2>
-
         <p><i class="fa-solid fa-magnifying-glass-location text-primary me-2"></i>He cercat a Google Acadèmic amb aquesta frase:</p>
-
         <div class="research-flow">
           <span class="badge text-bg-secondary"><i class="fa-solid fa-font me-1"></i>«poma ecològica vs convencional vitamines»</span>
           <i class="fa-solid fa-right-long" aria-hidden="true"></i>
@@ -309,13 +196,11 @@
           <i class="fa-solid fa-right-long" aria-hidden="true"></i>
           <i class="fa-solid fa-flask fs-5 text-success" aria-hidden="true"></i>
         </div>
-
         <p>
           Aquesta cerca ha permès trobar diversos articles científics que
           inclouen experiments reals. Els citaré amb el format APA i els
           compararé amb les respostes generades per una IA.
         </p>
-
         <div class="alert alert-info mb-0" role="alert">
           <i class="fa-solid fa-circle-info me-2"></i>
           La cerca es basarà en evidència científica i no només en opinions.
@@ -330,14 +215,11 @@
           Com citar amb el format APA7
           <i class="fa-solid fa-pen-nib title-arrow" aria-hidden="true"></i>
         </h2>
-
         <p>
           <strong>APA7</strong> és el sistema de citació de la
           <strong>setena edició de l'Associació Americana de Psicòlegs</strong>.
         </p>
-
         <p><i class="fa-solid fa-clipboard-list text-primary me-2"></i>Una referència APA conté els elements següents:</p>
-
         <ol class="mb-0">
           <li><span class="apa-step">1</span>Cognoms dels autors i inicial del nom.</li>
           <li><span class="apa-step">2</span>Any de publicació entre parèntesis.</li>
@@ -356,11 +238,71 @@
           <i class="fa-solid fa-chart-simple title-arrow" aria-hidden="true"></i>
         </h2>
 
-        <p class="mb-0">
-          En aquesta secció es podrà afegir una taula amb els resultats,
-          les imatges dels gràfics i les conclusions obtingudes dels articles
-          científics i de les respostes de la IA.
+        <p>
+          A continuació es mostren les taules de l'estudi científic i les imatges
+          dels resultats generats per la IA. Les imatges es poden obrir per
+          consultar-les a mida completa.
         </p>
+
+        <div class="results-gallery" aria-label="Taules científiques i resultats de la IA">
+          <figure class="result-figure">
+            <a href="taula1.png" target="_blank" rel="noopener noreferrer">
+              <img src="taula1.png" alt="Taula 1 de l'estudi científic sobre les pomes" loading="lazy">
+            </a>
+            <figcaption>Taula 1 — Resultats de l'estudi</figcaption>
+          </figure>
+          <figure class="result-figure">
+            <a href="taula2.png" target="_blank" rel="noopener noreferrer">
+              <img src="taula2.png" alt="Taula 2 de l'estudi científic sobre les pomes" loading="lazy">
+            </a>
+            <figcaption>Taula 2 — Resultats de l'estudi</figcaption>
+          </figure>
+          <figure class="result-figure">
+            <a href="taula5.png" target="_blank" rel="noopener noreferrer">
+              <img src="taula5.png" alt="Taula 5 de l'estudi científic sobre les pomes" loading="lazy">
+            </a>
+            <figcaption>Taula 5 — Resultats de l'estudi</figcaption>
+          </figure>
+          <figure class="result-figure">
+            <a href="resultat%20de%20la%20IA.png" target="_blank" rel="noopener noreferrer">
+              <img src="resultat%20de%20la%20IA.png" alt="Resultat de la IA: primera imatge" loading="lazy">
+            </a>
+            <figcaption>Resultat de la IA — 1</figcaption>
+          </figure>
+          <figure class="result-figure">
+            <a href="resultat%20de%20la%20IA.2.png" target="_blank" rel="noopener noreferrer">
+              <img src="resultat%20de%20la%20IA.2.png" alt="Resultat de la IA: segona imatge" loading="lazy">
+            </a>
+            <figcaption>Resultat de la IA — 2</figcaption>
+          </figure>
+          <figure class="result-figure">
+            <a href="resultat%20de%20la%20IA.3.png" target="_blank" rel="noopener noreferrer">
+              <img src="resultat%20de%20la%20IA.3.png" alt="Resultat de la IA: tercera imatge" loading="lazy">
+            </a>
+            <figcaption>Resultat de la IA — 3</figcaption>
+          </figure>
+        </div>
+
+        <div class="results-analysis">
+          <h3 class="h5">1. Vitamina C i matèria seca: on la IA encerta (amb matisos)</h3>
+          <p>En els resultats de la IA (la captura de la conversa), es cita un article científic sobre antioxidants en pomes ecològiques i convencionals i es mostren aquests valors de vitamina C (en mg/100g de poma):</p>
+          <ul>
+            <li>Cultiu convencional: 12,736,59</li>
+            <li>Cultiu ecològic: 12,983,53</li>
+          </ul>
+          <h4 class="h6">Comparació amb les taules reals</h4>
+          <p><strong>Coincidència exacta en vitamina C:</strong> En una taula real, sota l'apartat del sistema de cultiu, els valors mitjans ± desviació estàndard de vitamina C (mg/100g f.w.) són exactament Convencional: 12.736.59 i Ecològic: 12.983.53. En aquest punt, els resultats de la IA reprodueixen fidelment la mitjana del sistema de cultiu.</p>
+          <p><strong>Què hi falta o queda amagat a la taula real?</strong> En la taula real també figura la matèria seca (Dry Matter, en g/100g f.w.): Convencional 12.881.07 i Ecològic 14.481.20, a més de l'àcid deshidroascòrbic i l'àcid L-ascòrbic. A més, les taules reals separen els resultats per varietat.</p>
+
+          <h3 class="h5">2. Polifenols i compostos fenòlics: diferències d'unitats, conceptes i rangs</h3>
+          <p>Aquest és un dels punts on cal raonar amb més cura perquè no es mesura exactament el mateix ni en les mateixes unitats.</p>
+          <p><strong>Què mostren les taules reals:</strong> En una taula real no hi ha una columna de «polifenols totals» ni d'equivalents d'àcid gàl·lic (mg GAE/100g), sinó la suma d'àcids fenòlics (Phenolic Acids (sum)) i àcids concrets (Gallic Acid, Chlorogenic Acid, Caffeic Acid, p-Coumaric Acid).</p>
+          <p><strong>Per què hi ha aquestes discrepàncies?</strong> Les diferències s'expliquen perquè les mesures poden representar compostos diferents i utilitzar unitats i mètodes d'anàlisi diferents.</p>
+          <p><strong>Tendència qualitativa compartida:</strong> Malgrat que els números i les unitats no coincideixen, tant els resultats de la IA com les taules reals apunten en la mateixa direcció: el cultiu ecològic tendeix a mostrar valors superiors o més alts en aquests compostos que el convencional (per exemple, 17,5 enfront de 13,3 en la suma d'àcids fenòlics de la taula real, i rangs més alts en els resultats de la IA).</p>
+
+          <h3 class="h5">3. Altres variables i dades que no es corresponen directament</h3>
+          <p class="mb-0"><strong>Sucre, acidesa, residus de pesticides i mostres:</strong> Són dades d'un altre context o estudi (nombre de mostres analitzades: 16 enfront de 481; residus de pesticides; relació sucre/acidesa) que no figuren en les taules reals.</p>
+        </div>
 
         <div class="comparison-flow" aria-hidden="true">
           <i class="fa-solid fa-apple-whole"></i>
