@@ -47,12 +47,15 @@
     .result-figure figcaption { padding: .75rem 1rem; border-top: 1px solid var(--bs-border-color); font-weight: 600; text-align: center; }
     .results-analysis h3 { margin-top: 1.5rem; }
     .results-analysis h3:first-child { margin-top: 0; }
+    .final-result { margin-top: 2rem; padding: 1.25rem; border-left: 5px solid #198754; border-radius: 12px; background: rgba(25, 135, 84, .10); }
+    .final-result h3 { margin: 0 0 .75rem; }
     body[data-bs-theme="dark"] .hero-decoration,
     body[data-bs-theme="dark"] .source-arrow,
     body[data-bs-theme="dark"] .nutrients-flow .flow-arrow,
     body[data-bs-theme="dark"] .research-flow i,
     body[data-bs-theme="dark"] .comparison-flow,
     body[data-bs-theme="dark"] .title-arrow { color: #b6c2d2; }
+    body[data-bs-theme="dark"] .final-result { background: rgba(25, 135, 84, .18); }
     @media (max-width: 576px) {
       .logo { width: 30px; height: 30px; }
       .hero { padding: 2rem 1.25rem; }
@@ -301,7 +304,12 @@
           <p><strong>Tendència qualitativa compartida:</strong> Malgrat que els números i les unitats no coincideixen, tant els resultats de la IA com les taules reals apunten en la mateixa direcció: el cultiu ecològic tendeix a mostrar valors superiors o més alts en aquests compostos que el convencional (per exemple, 17,5 enfront de 13,3 en la suma d'àcids fenòlics de la taula real, i rangs més alts en els resultats de la IA).</p>
 
           <h3 class="h5">3. Altres variables i dades que no es corresponen directament</h3>
-          <p class="mb-0"><strong>Sucre, acidesa, residus de pesticides i mostres:</strong> Són dades d'un altre context o estudi (nombre de mostres analitzades: 16 enfront de 481; residus de pesticides; relació sucre/acidesa) que no figuren en les taules reals.</p>
+          <p><strong>Sucre, acidesa, residus de pesticides i mostres:</strong> Són dades d'un altre context o estudi (nombre de mostres analitzades: 16 enfront de 481; residus de pesticides; relació sucre/acidesa) que no figuren en les taules reals.</p>
+
+          <div class="final-result">
+            <h3 class="h5"><i class="fa-solid fa-circle-check text-success me-2"></i>Resultat final</h3>
+            <p class="mb-0"><strong>L'autor i la conclusió final després del càlcul:</strong> no existeix cap diferència estadísticament significativa entre les pomes ecològiques i les convencionals. Per això, la IA diu una cosa que les dades realment no demostren: afirma l'existència de diferències que no queda demostrada per aquest estudi.</p>
+          </div>
         </div>
 
         <div class="comparison-flow" aria-hidden="true">
